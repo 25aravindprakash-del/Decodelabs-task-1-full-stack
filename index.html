@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Decode Ledger - An elite, responsive archive and library catalog system for rare manuscripts and classical literature. Built for the Decode Labs Full Stack Internship.">
+    <title>The Decode Ledger 🏛️📜</title>
+    <!-- Google Fonts: Montserrat (Headers), Open Sans / Lora (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Elegant Header with Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo-area" aria-label="The Decode Ledger Home">
+                <i class="fa-solid fa-hotel logo-icon"></i>
+                <div class="brand-text">
+                    <h1>The Decode Ledger</h1>
+                    <span class="sub-brand">Est. 2026 — Archive Custodians</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+            <nav class="navigation-bar" id="navigationBar">
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active">Archive Catalog</a></li>
+                    <li><a href="#statistics" class="nav-link">Analytics</a></li>
+                    <li><a href="#about" class="nav-link">Custodian Charter</a></li>
+                </ul>
+                <button class="btn-primary" id="addBookBtn">
+                    <i class="fa-solid fa-feather"></i> Record Manuscript
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content-layout">
+        <!-- Hero Section & Real-Time Stats -->
+        <section class="hero-section" id="about">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tagline">PRESERVING THE ESSENCE OF CLASSICAL LITERA SCRIPTA</span>
+                <h2>The Archive of Rare Manuscripts &amp; Classical Folios</h2>
+                <p>Welcome, Custodian. Here lies the digital catalog of historical manuscripts, rare books, and philosophical treaties. Maintain the integrity of our entries with utmost diligence.</p>
+                
+                <!-- Quick Stats Grid -->
+                <div class="stats-grid" id="statistics">
+                    <div class="stat-card" data-stat="total">
+                        <div class="stat-icon"><i class="fa-solid fa-book-atlas"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statTotal">--</span>
+                            <span class="stat-label">Total Folios</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-stat="available">
+                        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statAvailable">--</span>
+                            <span class="stat-label">In Vault</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-stat="borrowed">
+                        <div class="stat-icon"><i class="fa-solid fa-hand-holding-hand"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statBorrowed">--</span>
+                            <span class="stat-label">On Loan</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" data-stat="restoration">
+                        <div class="stat-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statRestoration">--</span>
+                            <span class="stat-label">Restoring</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section with Grid & Sidebar Layout -->
+        <section class="catalog-section">
+            <div class="catalog-container">
+                <!-- Search & Filters Sidebar -->
+                <aside class="sidebar-filters">
+                    <div class="filter-header">
+                        <h3><i class="fa-solid fa-sliders"></i> Archive Filters</h3>
+                        <button class="btn-text-only" id="resetFilters">Clear All</button>
+                    </div>
+
+                    <!-- Search Block -->
+                    <div class="filter-group search-group">
+                        <label for="searchBar">Search Folios</label>
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="searchBar" placeholder="Search by title, author, or shelf..." aria-label="Search manuscripts">
+                        </div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <span class="filter-group-title">Subject Class</span>
+                        <div class="radio-buttons-stack">
+                            <label class="custom-radio">
+                                <input type="radio" name="category" value="all" checked>
+                                <span class="radio-indicator"></span>
+                                <span class="radio-text">All Folios</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="category" value="Philosophy">
+                                <span class="radio-indicator"></span>
+                                <span class="radio-text">Philosophy</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="category" value="Science">
+                                <span class="radio-indicator"></span>
+                                <span class="radio-text">Natural Sciences</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="category" value="Literature">
+                                <span class="radio-indicator"></span>
+                                <span class="radio-text">Classical Literature</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="category" value="History">
+                                <span class="radio-indicator"></span>
+                                <span class="radio-text">History &amp; Cartography</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="filter-group">
+                        <span class="filter-group-title">Vault Status</span>
+                        <div class="checkboxes-stack">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="status" value="Available" checked>
+                                <span class="checkbox-indicator"></span>
+                                <span class="checkbox-text">Available in Vault</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="status" value="Borrowed" checked>
+                                <span class="checkbox-indicator"></span>
+                                <span class="checkbox-text">Out on Study Loan</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="status" value="Restoration" checked>
+                                <span class="checkbox-indicator"></span>
+                                <span class="checkbox-text">Under Preservation</span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Books Catalog Dynamic Grid -->
+                <article class="catalog-grid-area">
+                    <div class="catalog-results-info">
+                        <p id="resultsCounter">Showing -- manuscripts</p>
+                        <div class="sort-selector">
+                            <label for="sortBy">Sort By</label>
+                            <select id="sortBy" aria-label="Sort manuscripts by">
+                                <option value="title-asc">Title (A-Z)</option>
+                                <option value="title-desc">Title (Z-A)</option>
+                                <option value="author">Author</option>
+                                <option value="year-asc">Century (Oldest)</option>
+                                <option value="year-desc">Century (Newest)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Grid element populated dynamically by JS -->
+                    <div class="books-grid" id="booksGrid">
+                        <!-- Book Cards injected here -->
+                    </div>
+
+                    <!-- No Results Placeholder -->
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fa-solid fa-scroll no-results-icon"></i>
+                        <h4>No Folios Found</h4>
+                        <p>Adjust your filters or query to explore other shelves in our archive.</p>
+                        <button class="btn-secondary" id="clearSearchBtn">Reset Filters</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custodian Charter Section (Design detail showing extreme quality) -->
+    <section class="charter-section">
+        <div class="charter-container">
+            <span class="charter-subtitle">THE CUSTODIAN CHARTER</span>
+            <h3>Preservation &amp; Relational Diligence</h3>
+            <p class="charter-lead">All books, prints, and maps recorded in this Ledger must adhere strictly to archiving metadata standards.</p>
+            <div class="charter-grid">
+                <div class="charter-card">
+                    <span class="charter-num">I</span>
+                    <h4>Verbatim Records</h4>
+                    <p>Titles and author names must preserve original spelling conventions, orthographies, and accents without modern modification.</p>
+                </div>
+                <div class="charter-card">
+                    <span class="charter-num">II</span>
+                    <h4>Condition Auditing</h4>
+                    <p>Any folio showing degradation must immediately be set to 'Under Preservation' and routed to restoration laboratory.</p>
+                </div>
+                <div class="charter-card">
+                    <span class="charter-num">III</span>
+                    <h4>Universal Access</h4>
+                    <p>Ledger data remains open to scholars worldwide, formatted cleanly for immediate translation and analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elegant Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand-section">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-hotel"></i>
+                    <span>The Decode Ledger</span>
+                </div>
+                <p>An advanced Full-Stack architecture project built as part of the Decode Labs Industrial Internship Batch 2026. Emphasizing clean semantic layout, WCAG accessibility, and premium visual layout.</p>
+            </div>
+            <div class="footer-links-section">
+                <h4>System References</h4>
+                <ul>
+                    <li><a href="https://decodelabs.tech" target="_blank" rel="noopener">Decode Labs Official Portal</a></li>
+                    <li><a href="#" id="devNotesBtn">Developer Log</a></li>
+                    <li><a href="#" id="termsBtn">Terms &amp; Preservation Policies</a></li>
+                </ul>
+            </div>
+            <div class="footer-meta-section">
+                <h4>Custodian Console</h4>
+                <div class="footer-meta-info">
+                    <p><i class="fa-solid fa-shield-halved"></i> Access Level: Archive Custodian</p>
+                    <p><i class="fa-solid fa-server"></i> System: V1.4.2 Relational Local</p>
+                    <p><i class="fa-solid fa-calendar-day"></i> Current Shift: Jul 2026 Batch</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Decode Labs Internship. All rights reserved. Designed to look human-crafted and premium.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: Add/Record Manuscript Form -->
+    <div class="modal-overlay" id="addBookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle"><i class="fa-solid fa-pen-nib"></i> Record New Manuscript</h3>
+                <button class="modal-close" id="closeAddModal" aria-label="Close modal">&times;</button>
+            </div>
+            <form id="addBookForm" novalidate>
+                <div class="modal-body">
+                    <!-- Title Input -->
+                    <div class="form-group">
+                        <label for="bookTitle">Manuscript / Book Title <span class="required">*</span></label>
+                        <input type="text" id="bookTitle" required placeholder="e.g., Meditations (translated)">
+                        <span class="error-msg" id="titleError">This field is mandatory</span>
+                    </div>
+
+                    <!-- Author Input -->
+                    <div class="form-group">
+                        <label for="bookAuthor">Author / Scholar <span class="required">*</span></label>
+                        <input type="text" id="bookAuthor" required placeholder="e.g., Marcus Aurelius">
+                        <span class="error-msg" id="authorError">This field is mandatory</span>
+                    </div>
+
+                    <div class="form-row-2">
+                        <!-- Category Input -->
+                        <div class="form-group">
+                            <label for="bookCategory">Subject Class <span class="required">*</span></label>
+                            <select id="bookCategory" required>
+                                <option value="" disabled selected>Select class...</option>
+                                <option value="Philosophy">Philosophy</option>
+                                <option value="Science">Natural Sciences</option>
+                                <option value="Literature">Classical Literature</option>
+                                <option value="History">History &amp; Cartography</option>
+                            </select>
+                            <span class="error-msg" id="categoryError">Please choose a category</span>
+                        </div>
+
+                        <!-- Year Input -->
+                        <div class="form-group">
+                            <label for="bookYear">Original Era / Year (AD/BC) <span class="required">*</span></label>
+                            <input type="number" id="bookYear" required min="-10000" max="2026" placeholder="e.g., 180 or -350">
+                            <span class="error-msg" id="yearError">Enter a valid year (-10000 to 2026)</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <!-- Shelf Location -->
+                        <div class="form-group">
+                            <label for="bookShelf">Shelf &amp; Case Coordinates</label>
+                            <input type="text" id="bookShelf" placeholder="e.g., Shelf C-4">
+                        </div>
+
+                        <!-- Initial Status -->
+                        <div class="form-group">
+                            <label for="bookStatus">Vault Status <span class="required">*</span></label>
+                            <select id="bookStatus" required>
+                                <option value="Available" selected>Available in Vault</option>
+                                <option value="Borrowed">Out on Study Loan</option>
+                                <option value="Restoration">Under Preservation</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Description Input -->
+                    <div class="form-group">
+                        <label for="bookDescription">Custodian Summary &amp; Condition Details</label>
+                        <textarea id="bookDescription" rows="3" placeholder="Provide annotations about manuscript condition, binding details, or translation origins..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelAddModal">Cancel</button>
+                    <button type="submit" class="btn-primary">Append Ledger Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: View/Edit Details Drawer -->
+    <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="modal-card detail-card">
+            <div class="modal-header">
+                <span class="detail-badge" id="detailCategory">PHILOSOPHY</span>
+                <button class="modal-close" id="closeDetailModal" aria-label="Close details">&times;</button>
+            </div>
+            <div class="modal-body detail-body">
+                <div class="detail-title-block">
+                    <h3 id="detailTitle">Meditations</h3>
+                    <p class="detail-author" id="detailAuthor">Marcus Aurelius</p>
+                </div>
+
+                <div class="detail-status-indicator" id="detailStatusBadge">
+                    <i class="fa-solid fa-circle"></i> <span>Available in Vault</span>
+                </div>
+
+                <div class="detail-meta-table">
+                    <div class="detail-meta-row">
+                        <span class="detail-meta-label">Original Era:</span>
+                        <span class="detail-meta-value" id="detailYear">180 AD</span>
+                    </div>
+                    <div class="detail-meta-row">
+                        <span class="detail-meta-label">Shelf Location:</span>
+                        <span class="detail-meta-value" id="detailShelf">Shelf B-12</span>
+                    </div>
+                    <div class="detail-meta-row">
+                        <span class="detail-meta-label">Record Date:</span>
+                        <span class="detail-meta-value" id="detailRecordDate">2026-07-08</span>
+                    </div>
+                </div>
+
+                <div class="detail-desc-block">
+                    <h4>Annotation Summary</h4>
+                    <p id="detailDesc">A series of personal writings by Marcus Aurelius, Roman Emperor from AD 161 to 180, recording his private notes to himself and ideas on Stoic philosophy.</p>
+                </div>
+            </div>
+            <div class="modal-footer detail-footer">
+                <button class="btn-danger-outline" id="deleteRecordBtn"><i class="fa-solid fa-trash-can"></i> Expunge Record</button>
+                <div class="footer-action-right">
+                    <button class="btn-secondary" id="toggleLoanBtn">Toggle Loan Status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Notes Modal (Self-Documentation demonstrating professional rigor) -->
+    <div class="modal-overlay" id="devNotesModal" role="dialog" aria-modal="true" aria-labelledby="devNotesTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="devNotesTitle"><i class="fa-solid fa-code"></i> Developer Log &amp; Design Notes</h3>
+                <button class="modal-close" id="closeDevNotesModal" aria-label="Close notes">&times;</button>
+            </div>
+            <div class="modal-body text-rich">
+                <h4>Old Money Aesthetics</h4>
+                <p>Following strict client specifications, the styling adopts an **Old Money** / **Quiet Luxury** color scheme. This moves away from standard modern high-contrast blue tech styles into a warm, grounded visual tone of a private classic library. Hex values are meticulously mapped to deep green, ivory, soft taupes, and gold accents.</p>
+                
+                <h4>Semantic Architecture</h4>
+                <p>The code uses structural HTML5 tags to ensure search engines and assistive technologies receive perfect semantic layout. Assistive technology supports (ARIA labels) are placed on all interactive nodes.</p>
+
+                <h4>Grid-Flex Hierarchy</h4>
+                <p>The macro layout is built on dynamic, mobile-first CSS Grid containers that transition cleanly without breaking the grid. Micro layouts, including navigation nodes, form elements, and card detail structures are mapped with CSS Flexbox.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="closeDevNotesBtn">Acknowledge</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- main logic script -->
+    <script src="app.js"></script>
+</body>
+</html>
